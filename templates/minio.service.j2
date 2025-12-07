@@ -1,0 +1,20 @@
+[Unit]
+Description=MinIO
+Documentation=https://docs.min.io
+Wants=network-online.target
+After=network-online.target
+AssertFileIsExecutable={{ minio_install_dir }}/minio
+
+[Service]
+Type=simple
+User={{ minio_user }}
+Group={{ minio_group }}
+EnvironmentFile={{ minio_config_dir }}/minio.env
+ExecStart={{ minio_install_dir }}/minio server {{ minio_data_dir }} --console-address :{{ minio_console_port }}
+Restart=always
+RestartSec=5
+LimitNOFILE=65536
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target
