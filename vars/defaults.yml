@@ -1,33 +1,33 @@
-# Variables por defecto para la instalación de MinIO cluster
+# Default variables for MinIO cluster installation
 
 # Configuración de usuario
 minio_access_key: "minioadmin"
 minio_secret_key: "minioadmin"
 
-# Versión de MinIO (open source)
-minio_version: "2024-12-13T15-31-14Z"
+# MinIO version (open source)
+minio_version: "2024-12-13T22-19-12Z"
 
-# Configuración del servidor
+# Server configuration
 minio_port: 9000
 minio_console_port: 9001
 
-# Punto de montaje de datos
+# Data mount point
 minio_data_dir: "/data"
 
-# Configuración del cluster
+# Cluster configuration
 minio_cluster_hosts:
   - "10.40.0.2"
   - "10.40.0.3"
   - "10.40.0.4"
 
-# URL del cluster (se construye dinámicamente)
+# Cluster URL (built dynamically)
 minio_cluster_url: "http://{% for host in minio_cluster_hosts %}{{ host }}:{{ minio_port }}{% if not loop.last %},{% endif %}{% endfor %}"
 
-# Configuración del servicio systemd
+# Systemd service configuration
 minio_user: "minio"
 minio_group: "minio"
 
-# Directorios de MinIO
+# MinIO directories
 minio_install_dir: "/usr/local/bin"
 minio_config_dir: "/etc/minio"
 minio_log_dir: "/var/log/minio"

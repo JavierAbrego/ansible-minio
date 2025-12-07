@@ -1,28 +1,28 @@
-# Ansible Playbook para Instalar Cluster de MinIO
+# Ansible Playbook for Installing MinIO Cluster
 
-Este playbook instala un cluster distribuido de MinIO (versión open source) en 3 nodos.
+This playbook installs a distributed MinIO cluster (open source version) on 3 nodes.
 
-## Requisitos Previos
+## Prerequisites
 
-- Ansible instalado en el equipo de control
-- Acceso SSH a los nodos destino (10.40.0.2, 10.40.0.3, 10.40.0.4)
-- Los nodos deben tener Ubuntu/Debian con acceso root o sudo
-- Conectividad de red entre los nodos del cluster
+- Ansible installed on the control machine
+- SSH access to target nodes (10.40.0.2, 10.40.0.3, 10.40.0.4)
+- Nodes must have Ubuntu/Debian with root or sudo access
+- Network connectivity between cluster nodes
 
-## Configuración por Defecto
+## Default Configuration
 
-- **Usuario por defecto**: `minioadmin`
-- **Contraseña por defecto**: `minioadmin`
-- **Puerto MinIO**: 9000
-- **Puerto Consola Web**: 9001
-- **Directorio de datos**: `/data`
+- **Default user**: `minioadmin`
+- **Default password**: `minioadmin`
+- **MinIO port**: 9000
+- **Web Console port**: 9001
+- **Data directory**: `/data`
 - **Hosts**: 10.40.0.2, 10.40.0.3, 10.40.0.4
 
-## Uso
+## Usage
 
-### 1. Configurar acceso SSH
+### 1. Configure SSH access
 
-Asegúrate de tener acceso SSH a los nodos:
+Make sure you have SSH access to the nodes:
 
 ```bash
 ssh-copy-id root@10.40.0.2
@@ -30,54 +30,54 @@ ssh-copy-id root@10.40.0.3
 ssh-copy-id root@10.40.0.4
 ```
 
-### 2. Ejecutar el playbook
+### 2. Run the playbook
 
 ```bash
 ansible-playbook -i inventory.ini playbook.yml
 ```
 
-### 3. Verificar la instalación
+### 3. Verify the installation
 
-Después de la instalación, puedes acceder a:
+After installation, you can access:
 
-- **API S3**: `http://10.40.0.2:9000` (o cualquier nodo del cluster)
-- **Consola Web**: `http://10.40.0.2:9001`
+- **S3 API**: `http://10.40.0.2:9000` (or any cluster node)
+- **Web Console**: `http://10.40.0.2:9001`
 
-## Personalización
+## Customization
 
-### Cambiar credenciales por defecto
+### Change default credentials
 
-Edita el archivo `vars/defaults.yml`:
+Edit the `vars/defaults.yml` file:
 
 ```yaml
-minio_access_key: "tu_usuario"
-minio_secret_key: "tu_contraseña_segura"
+minio_access_key: "your_username"
+minio_secret_key: "your_secure_password"
 ```
 
-### Cambiar hosts del cluster
+### Change cluster hosts
 
-Edita el archivo `inventory.ini` con tus direcciones IP.
+Edit the `inventory.ini` file with your IP addresses.
 
-### Cambiar versión de MinIO
+### Change MinIO version
 
-Edita `vars/defaults.yml` y cambia la variable `minio_version`.
+Edit `vars/defaults.yml` and change the `minio_version` variable.
 
-## Verificación del Cluster
+## Cluster Verification
 
-Para verificar que el cluster está funcionando correctamente:
+To verify that the cluster is working correctly:
 
 ```bash
-# Conectar con MinIO Client desde uno de los nodos
+# Connect with MinIO Client from one of the nodes
 /usr/local/bin/mc alias set myminio http://localhost:9000 minioadmin minioadmin
 
-# Listar nodos del cluster
+# List cluster nodes
 /usr/local/bin/mc admin info myminio
 ```
 
-## Notas Importantes
+## Important Notes
 
-- Este playbook instala la versión open source de MinIO
-- Los datos se almacenan en `/data`
-- El cluster se configura automáticamente con los 3 nodos
-- Se recomienda cambiar las credenciales por defecto después de la instalación
-- Asegúrate de que el directorio `/data` tenga suficiente espacio en disco
+- This playbook installs the open source version of MinIO
+- Data is stored in `/data`
+- The cluster is automatically configured with the 3 nodes
+- It is recommended to change the default credentials after installation
+- Make sure the `/data` directory has sufficient disk space
